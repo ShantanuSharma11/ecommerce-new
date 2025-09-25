@@ -1,0 +1,18 @@
+<div class="container my-4">
+  <h2 class="text-center mb-4">Product List</h2>
+  <div class="row g-4">
+    <!-- Product 1 -->
+    <div class="col-md-2 col-sm-6" *ngFor="let product of products">
+      <div class="product-card" >
+        <img src="{{product.image}}" alt="Product 1">
+        <h5>{{product.category}}</h5>
+
+        <p>{{product.description}}</p>
+        <p class="price">${{product.price}}</p>
+        <button class="btn btn-primary" (click)="showmore(product.id)">Show More</button>
+      </div>
+    </div>
+ 
+  
+  </div>
+</div>
