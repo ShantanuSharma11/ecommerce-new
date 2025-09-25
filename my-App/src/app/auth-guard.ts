@@ -11,7 +11,6 @@ export const authGuard: CanActivateFn = (route, state) => {
   if(isLoggedIn)
     return true;
   else {
-    // ❌ not logged in → redirect to login/registration
     router.navigate(['/register']);
     return false;
   }

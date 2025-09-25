@@ -23,7 +23,8 @@ export class Product {
     "rating": 4.5,
     "brand": "SoundMax",
     "variants": ["Black", "White", "Blue"],
-    "tags": ["headphones", "wireless", "bluetooth", "audio"]
+    "tags": ["headphones", "wireless", "bluetooth", "audio"],
+     "quantity": 1
   },
   {
     "id": "P002",
@@ -37,7 +38,8 @@ export class Product {
     "rating": 4.2,
     "brand": "UrbanStyle",
     "variants": ["Brown", "Black"],
-    "tags": ["wallet", "leather", "men", "accessories"]
+    "tags": ["wallet", "leather", "men", "accessories"],
+     "quantity": 1
   },
   {
     "id": "P003",
@@ -51,7 +53,8 @@ export class Product {
     "rating": 4.7,
     "brand": "EcoBottle",
     "variants": ["Silver", "Black", "Blue"],
-    "tags": ["water bottle", "eco-friendly", "bottle", "kitchen"]
+    "tags": ["water bottle", "eco-friendly", "bottle", "kitchen"],
+     "quantity": 1
   },
   {
     "id": "P004",
@@ -65,7 +68,8 @@ export class Product {
     "rating": 4.6,
     "brand": "VisionTech",
     "variants": ["50 inch", "55 inch", "65 inch"],
-    "tags": ["smart tv", "4K", "electronics", "television"]
+    "tags": ["smart tv", "4K", "electronics", "television"],
+     "quantity": 1
   },
   {
     "id": "P005",
@@ -79,7 +83,8 @@ export class Product {
     "rating": 4.3,
     "brand": "RunFit",
     "variants": ["6", "7", "8", "9", "10"],
-    "tags": ["shoes", "women", "running", "fitness"]
+    "tags": ["shoes", "women", "running", "fitness"],
+     "quantity": 1
   }
 ]
   showmore(data:string)

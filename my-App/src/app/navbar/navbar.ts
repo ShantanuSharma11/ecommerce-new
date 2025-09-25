@@ -17,4 +17,6 @@ export class Navbar {
     
     this.router.navigate(['/login']); // redirect to login page
   }
+
+  
 }

@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 })
 export class Detail {
 productId: string | null = null;
-  product: any;
+product: any;
 
   constructor(private route: ActivatedRoute ,
      private router: Router
@@ -21,7 +21,7 @@ productId: string | null = null;
 
     // Replace this with actual service call
     this.product = this.getProductById(this.productId);
-  }
+  }    
   getProductById(id: String) {
     const mockProducts = [
       {
@@ -36,7 +36,8 @@ productId: string | null = null;
     "rating": 4.5,
     "brand": "SoundMax",
     "variants": ["Black", "White", "Blue"],
-    "tags": ["headphones", "wireless", "bluetooth", "audio"]
+    "tags": ["headphones", "wireless", "bluetooth", "audio"],
+    "quantity": 1
   },
   {
     "id": "P002",
@@ -50,7 +51,9 @@ productId: string | null = null;
     "rating": 4.2,
     "brand": "UrbanStyle",
     "variants": ["Brown", "Black"],
-    "tags": ["wallet", "leather", "men", "accessories"]
+    "tags": ["wallet", "leather", "men", "accessories"],
+    "quantity": 1
+    
   },
   {
     "id": "P003",
@@ -64,7 +67,8 @@ productId: string | null = null;
     "rating": 4.7,
     "brand": "EcoBottle",
     "variants": ["Silver", "Black", "Blue"],
-    "tags": ["water bottle", "eco-friendly", "bottle", "kitchen"]
+    "tags": ["water bottle", "eco-friendly", "bottle", "kitchen"],
+     "quantity": 1
   },
   {
     "id": "P004",
@@ -78,7 +82,8 @@ productId: string | null = null;
     "rating": 4.6,
     "brand": "VisionTech",
     "variants": ["50 inch", "55 inch", "65 inch"],
-    "tags": ["smart tv", "4K", "electronics", "television"]
+    "tags": ["smart tv", "4K", "electronics", "television"],
+     "quantity": 1
   },
   {
     "id": "P005",
@@ -92,7 +97,8 @@ productId: string | null = null;
     "rating": 4.3,
     "brand": "RunFit",
     "variants": ["6", "7", "8", "9", "10"], 
-    "tags": ["shoes", "women", "running", "fitness"]
+    "tags": ["shoes", "women", "running", "fitness"],
+     "quantity": 1
   }
     ];
 
@@ -102,5 +108,27 @@ productId: string | null = null;
   {
     this.router.navigate(['/product']);
   }
+   cart: any[] = [];
+
+addcart(product: any) {
+  // Step 1: Purana cart localStorage se nikalo
+  const storedCart = localStorage.getItem("cart");
+  this.cart = storedCart ? JSON.parse(storedCart) : [];
+
+  // Step 2: Check karo product already hai ya nahi
+  const exists = this.cart.find((p) => p.id === product.id);
+
+  if (!exists) {
+    this.cart.push(product);
+    console.log("Product added successfully");
+  } else {
+    console.log("Product already in cart");
+  }
+
+  // Step 3: Updated cart ko save karo
+  localStorage.setItem("cart", JSON.stringify(this.cart));
+
+  console.log(this.cart);
+}
 
 }

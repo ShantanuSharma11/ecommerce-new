@@ -1,0 +1,28 @@
+<div class="container my-4">
+    <h2 class="text-center mb-4">My Cart</h2>
+
+    <div class="row g-4">
+        <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let product of cart">
+            <div class="card h-100 shadow-sm">
+                <img class="card-img-top" [src]="product.image" alt="{{ product.name }}"
+                    style="height: 200px; object-fit: cover;" />
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text text-muted">{{ product.description }}</p>
+                    <div class="d-flex align-items-center mb-2">
+                        <button class="btn btn-outline-secondary btn-sm" (click)="decreaseQuantity(product)">-</button>
+                        <span class="mx-2">{{ product.quantity }}</span>
+                        <button class="btn btn-outline-secondary btn-sm" (click)="increaseQuantity(product)">+</button>
+                    </div>
+                    <p class="fw-bold text-success mt-auto">₹{{ product.price*product.quantity }}</p>
+                    <button class="btn btn-danger" (click)="removeitem(product.id)">Remove from Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 p-3 border rounded bg-light text-end">
+        <h4>Total Payment: <span class="text-primary">₹{{ getTotal() }}</span></h4>
+        <button class="btn btn-success mt-2">Proceed to Payment</button>
+    </div>
+</div>
